@@ -29,7 +29,13 @@ This will allow you to create a SSH tunnel from port 9999 on your computer to th
 
 ## SSH tunnel
 
-Every time you want to connect to the server you will need to start an SSH tunnel, which should prompt you to log in via Duo. You will need to leave this terminal open while you want the tunnel to be active. To close it you can `ctrl-c`.
+Every time you want to connect to the server you will need to start an SSH tunnel, which should prompt you to log in via Duo:
+
+```
+ssh -N rialto-db
+```
+
+You will need to leave this terminal open while you want the tunnel to be active. To close it you can `ctrl-c`.
 
 <img width="1440" alt="Screenshot 2025-04-03 at 12 02 24 PM" src="https://github.com/user-attachments/assets/73ecf48c-a9f7-4a69-9184-5da50e18c738" />
 
