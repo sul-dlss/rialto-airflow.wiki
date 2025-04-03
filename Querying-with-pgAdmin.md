@@ -12,7 +12,7 @@ You will need to ensure you have an active Kerberos ticket in order to establish
 
 See: https://uit.stanford.edu/service/kerberos/user_guide/commands
 
-## ssh configuration
+## SSH Configuration
 
 You will need to add to or create a `.ssh/config` file in your home directory on your computer which has the following lines in it:
 
