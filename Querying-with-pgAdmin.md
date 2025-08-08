@@ -41,5 +41,14 @@ You will need to leave this terminal open while you want the tunnel to be active
 
 ## Configure pgAdmin4
 
+The hostname is your VPN tunnel, so `localhost` with port `9999`
 
- 
+The username and password are most easily obtained by SSHing into the `sul-rialto-airflow-prod` server and looking at the environment variables:
+
+```
+ssh rialto@sul-rialto-airflow-prod.stanford.edu
+
+echo $DATABASE_USERNAME
+
+echo $DATABASE_PASSWORD
+``` 
