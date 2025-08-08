@@ -14,7 +14,7 @@ See: https://uit.stanford.edu/service/kerberos/user_guide/commands
 
 ## SSH Configuration
 
-You will need to add to or create a `.ssh/config` file in your home directory on your computer which has the following lines in it:
+You will need to add to or create a `~/.ssh/config` file in your home directory on your computer which has the following lines in it:
 
 ```
 Host rialto-db
