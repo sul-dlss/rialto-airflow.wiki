@@ -1,3 +1,5 @@
+(to use e.g. Tableau Desktop, pgAdmin, or Tableau Server against a deployed environment's DB)
+
 The rialto-airflow Postgres database was designed to be a data source for exploring Stanford publication data using SQL.
 
 Software such as the [pgAdmin](https://www.pgadmin.org/download/) desktop tool or [Tableau Desktop](https://www.tableau.com/products/desktop) can be used to query the production database, with a little bit of initial configuration and setup. This configuration is needed because the database sits behind a firewall, and runs on a separate server from rialto-airflow.  The database VM only accepts connections from rialto-airflow and a limited list of other VMs, such as Stanford's Tableau Server installation.
