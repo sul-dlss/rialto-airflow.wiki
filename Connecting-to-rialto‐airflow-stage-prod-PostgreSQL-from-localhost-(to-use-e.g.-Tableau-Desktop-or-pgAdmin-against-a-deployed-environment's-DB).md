@@ -1,0 +1,84 @@
+The rialto-airflow Postgres database was designed to be a data source for exploring Stanford publication data using SQL.
+
+Software such as the [pgAdmin](https://www.pgadmin.org/download/) desktop tool or [Tableau Desktop](https://www.tableau.com/products/desktop) can be used to query the production database, with a little bit of initial configuration and setup. This configuration is needed because the database sits behind a firewall, and runs on a separate server from rialto-airflow.  The database VM only accepts connections from rialto-airflow and a limited list of other VMs, such as Stanford's Tableau Server installation.
+
+## Connect to VPN
+
+You will need to connect to the Stanford VPN in order to communicate with the database server:
+
+See: https://uit.stanford.edu/service/vpn
+
+## Authentication with Kerberos 
+
+You will need to ensure you have an active Kerberos ticket in order to establish an ssh connection to the database server:
+
+See: https://uit.stanford.edu/service/kerberos/user_guide/commands
+
+## SSH Configuration
+
+You will need to add to or create a `~/.ssh/config` file in your home directory on your computer which has the following lines in it:
+
+```
+Host rialto-db-prod
+  GSSAPIAuthentication yes
+  GSSAPIDelegateCredentials yes
+  User PUTYOURSUNETIDHERE
+  Hostname sul-rialto-airflow-db-prod
+  LocalForward 9999 localhost:5432
+
+Host rialto-db-stage
+  GSSAPIAuthentication yes
+  GSSAPIDelegateCredentials yes
+  User PUTYOURSUNETIDHERE
+  Hostname sul-rialto-airflow-db-stage
+  LocalForward 9999 localhost:5432
+```
+
+This will allow you to create a SSH tunnel from port 9999 on your computer to the database server.
+
+## SSH tunnel
+
+Every time you want to connect to the server you will need to start an SSH tunnel, which should prompt you to log in via Duo:
+
+```
+ssh -N rialto-db
+```
+
+You will need to leave this terminal open while you want the tunnel to be active. To close it you can `ctrl-c`. If your network connection drops, the tunnel will be closed.
+
+<img width="1440" alt="Screenshot 2025-04-03 at 12 02 24 PM" src="https://github.com/user-attachments/assets/73ecf48c-a9f7-4a69-9184-5da50e18c738" />
+
+## Configure the software you're using to connect
+
+### Configure pgAdmin
+
+The hostname is your VPN tunnel, so `localhost` with port `9999`
+
+The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables:
+
+```
+ssh rialto@sul-rialto-airflow-stage.stanford.edu
+
+echo $DATABASE_USERNAME
+
+echo $DATABASE_PASSWORD
+``` 
+
+### Configure Tableau
+
+#### Tableau Desktop
+
+The instructions for hostname and port to use, and for how to obtain username/password for the DB, should be the same for Tableau Desktop as for pgAdmin.
+
+Some Tableau specific pointers:
+* Configure the connection to use SSL.  That's safer, and it works in our testing so far.
+* You will likely have to install a PostgreSQL JDBC driver for Tableau Desktop to use.  If you create a connection "To a Server", it should link you to the drivers you need.
+  * As of Aug 2025, there are instructions [here](https://help.tableau.com/current/pro/desktop/en-us/examples_postgresql.htm), with a link to the driver `.jar` file and the location to place it.
+  * After obtaining the `.jar` and putting it in the expected location, you may have to restart Tableau Desktop for it to be picked up.
+
+#### Tableau Server [WIP, Aug 2025]
+
+As of Aug 2025, we haven't found a way to add a PostgreSQL connection directly in Tableau Server.  We've worked around this to connect Tableau Server to rialto-airflow's PG DB as follows:
+* Create a connection from Tableau Desktop to the rialto-airflow PG DB of your choice using the above instructions.
+* Publish the connection for rialto-airflow PG to Tableau Server: once the connection is created and tested successfully, go to the `Server` dropdown menu, then `Publish Data Source`.
+* Of course Tableau Server can't use your laptop's tunnel, so go to https://tableau.stanford.edu, `Explore` on the sidebar, and pick the workspace to which you published the data source.  Click the "Live connection" PG data source you added.  Then click the 3 dot menu on the database on that page, and pick `Edit Connection`.  Update the server name to the actual hostname for the rialto-airflow database to which Tableau Server should connect, and change the port to the actual port, likely 5432 (default PG port).  Leave the other login info unchanged.  Test the connection and/or save (unlike Tableau Desktop, you can save this connection without the test having to succeed).  _NOTE_: you will likely have to have both UIT and ops open some firewall ports from the Tableau VM(s) to the rialto-airflow DB.
