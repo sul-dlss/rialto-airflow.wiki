@@ -86,7 +86,7 @@ As of Aug 2025, we haven't found a way to add a PostgreSQL connection directly i
 * Of course Tableau Server can't use your laptop's tunnel, so go to https://tableau.stanford.edu, `Explore` on the sidebar, and pick the workspace to which you published the data source.  Click the "Live connection" PG data source you added.  Then click the 3 dot menu on the database on that page, and pick `Edit Connection`.  Update the server name to the actual hostname for the rialto-airflow database to which Tableau Server should connect, and change the port to the actual port, likely 5432 (default PG port).  Leave the other login info unchanged.  Test the connection and/or save (unlike Tableau Desktop, you can save this connection without the test having to succeed).  _NOTE_: you will likely have to have both UIT and ops open some firewall ports from the Tableau VM(s) to the rialto-airflow DB.  Also note that the firewall rule should open the PG port for the actual Tableau VM(s), _not_ the load balancer that fronts it/them.
 
 <img width="235" alt="Screenshot 2025-08-14 at 3 27 40 PM redacted" src="https://github.com/user-attachments/assets/16a4260f-82bc-4250-ad36-b80a038bf3ab" />
-
+<br/>
 <img width="445" alt="Screenshot 2025-08-14 at 3 08 27 PM redacted" src="https://github.com/user-attachments/assets/e934e06e-4e6c-4c69-9d99-6cb1864e0571" />
 
 
