@@ -54,18 +54,25 @@ You will need to leave this terminal open while you want the tunnel to be active
 
 ### Configure pgAdmin
 
-The Postgres hostname goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, PGAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
+The postgres connection goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, PGAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
 
 The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables:
 
 ```
-ssh rialto@sul-rialto-airflow-stage.stanford.edu
+ssh rialto@sul-rialto-airflow-prod.stanford.edu
 
 echo $DATABASE_USERNAME
-
 echo $DATABASE_PASSWORD
+
+exit
 ``` 
 
+In summary, the postgres connection string on your laptop to use for pgAdmin is:
+```
+Host name/address: localhost
+Port: 9999
+Username: (get it from the airflow server as shown above)
+Password: (get it from the airflow server as shown above)
 ### Configure Tableau
 
 #### Tableau Desktop
