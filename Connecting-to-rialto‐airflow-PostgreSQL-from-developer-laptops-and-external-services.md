@@ -1,8 +1,21 @@
-(to use e.g. Tableau Desktop, pgAdmin, or Tableau Server against a deployed environment's DB)
+This is done in order to use e.g. Tableau Desktop, pgAdmin, or Tableau Server against a deployed environment's DB.
 
-The rialto-airflow Postgres database was designed to be a data source for exploring Stanford publication data using SQL.
+The rialto-airflow Postgres database was designed to be a data source for exploring Stanford publication data using SQL.  Software such as the [pgAdmin](https://www.pgadmin.org/download/) desktop tool or [Tableau Desktop](https://www.tableau.com/products/desktop) can be used to query the production database, with a little bit of initial configuration and setup. This configuration is needed because the database sits behind a firewall, and runs on a separate server from rialto-airflow.  The database VM only accepts connections from rialto-airflow and a limited list of other VMs, such as Stanford's Tableau Server installation.
 
-Software such as the [pgAdmin](https://www.pgadmin.org/download/) desktop tool or [Tableau Desktop](https://www.tableau.com/products/desktop) can be used to query the production database, with a little bit of initial configuration and setup. This configuration is needed because the database sits behind a firewall, and runs on a separate server from rialto-airflow.  The database VM only accepts connections from rialto-airflow and a limited list of other VMs, such as Stanford's Tableau Server installation.
+First time setup high level summary:
+1. Connect to Stanford VPN.
+2. Get a kerberos ticket.
+3. Configure your .ssh config file.
+4. SSH into the rialto airflow server (not the database server!) so you can get the Postgres username and password.
+5. Configure your pgAdmin connection string.
+
+Each time you want to connect:
+1. Connect to Stanford VPN.
+2. Get a kerberos ticket.
+3. Open the VPN tunnel in a terminal session and keep it open.
+4. Launch pgAdmin or whatever tool you are using to connect to Postgres.
+
+Full details below.
 
 ## Connect to VPN
 
@@ -15,6 +28,8 @@ See: https://uit.stanford.edu/service/vpn
 You will need to ensure you have an active Kerberos ticket in order to establish an ssh connection to the database server:
 
 See: https://uit.stanford.edu/service/kerberos/user_guide/commands
+
+Often done with `kinit` followed by entering your SUNET password.
 
 ## SSH Configuration
 
@@ -59,7 +74,7 @@ Note that you may get a Duo push twice when opening the tunnel.  This is what it
 
 The postgres connection goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, pgAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
 
-The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables:
+The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables (this is the rialto airflow server itself, NOT the database server):
 
 ```
 ssh rialto@sul-rialto-airflow-prod.stanford.edu
