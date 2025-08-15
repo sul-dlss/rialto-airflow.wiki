@@ -40,13 +40,13 @@ This will allow you to create a SSH tunnel from port 9999 on your computer to th
 
 ## SSH tunnel
 
-Every time you want to connect to the server you will need to start an SSH tunnel, which should prompt you to log in via Duo:
+Every time you want to connect to the server you will need koin the Stanford VPN and then open the tunnel, which should prompt you to log in via Duo:
 
 ```
 ssh -N rialto-db-prod
 ```
 
-You will need to leave this terminal open while you want the tunnel to be active. To close it you can `ctrl-c`. If your network connection drops, the tunnel will be closed.
+You will need to leave this terminal open while you want the tunnel to be active (i.e. anytime you are actively connecting to pgAdmin or postgres). To close it you can `ctrl-c`. If your network connection drops, the tunnel will be closed and you will need to re-open it.
 
 <img width="1440" alt="Screenshot 2025-04-03 at 12 02 24 PM" src="https://github.com/user-attachments/assets/73ecf48c-a9f7-4a69-9184-5da50e18c738" />
 
@@ -54,7 +54,7 @@ You will need to leave this terminal open while you want the tunnel to be active
 
 ### Configure pgAdmin
 
-The postgres connection goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, PGAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
+The postgres connection goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, pgAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
 
 The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables:
 
@@ -73,6 +73,8 @@ Host name/address: localhost
 Port: 9999
 Username: (get it from the airflow server as shown above)
 Password: (get it from the airflow server as shown above)
+```
+
 ### Configure Tableau
 
 #### Tableau Desktop
