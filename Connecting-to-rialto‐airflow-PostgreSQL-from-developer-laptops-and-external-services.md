@@ -48,7 +48,10 @@ ssh -N rialto-db-prod
 
 You will need to leave this terminal open while you want the tunnel to be active (i.e. anytime you are actively connecting to pgAdmin or postgres). To close it you can `ctrl-c`. If your network connection drops, the tunnel will be closed and you will need to re-open it.
 
-<img width="1440" alt="Screenshot 2025-04-03 at 12 02 24 PM" src="https://github.com/user-attachments/assets/73ecf48c-a9f7-4a69-9184-5da50e18c738" />
+Note that you may get a Duo push twice when opening the tunnel.  This is what it should look like (remember to leave that terminal window open!)
+
+<img width="901" height="291" alt="Screenshot 2025-08-15 at 1 06 28 PM" src="https://github.com/user-attachments/assets/cbdead1d-e926-4667-90f9-aae6f4a937e5" />
+
 
 ## Configure the software you're using to connect
 
