@@ -92,6 +92,8 @@ ssh rialto@sul-rialto-airflow-db-prod.stanford.edu
 
 cat .pgpass
 localhost:5432:postgres:READ_ONLY_USERNAME_IS_HERE:READ_ONLY_PASSWORD_IS_HERE
+
+exit
 ```
 
 In summary, the postgres connection string on your laptop to use for pgAdmin is:
