@@ -74,7 +74,7 @@ Note that you may get a Duo push twice when opening the tunnel.  This is what it
 
 The postgres connection goes through your local VPN tunnel, so it will be `localhost` with port `9999`.  In other words, pgAdmin thinks the postgres server is running on your laptop with port 9999, but the VPN tunnel you have open via the `ssh` command above will direct these calls on to the *actual* Postgres server, which is on campus.
 
-The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables (this is the rialto airflow server itself, NOT the database server):
+The username and password for the database are most easily obtained by SSHing into the `sul-rialto-airflow-[stage|prod]` server and looking at the environment variables (this is the rialto airflow server itself, NOT the database server).  Note that if you do not have the ability to log into the sul-rialto-airflow-prod, you may need to set up the jump host in your .ssh/config file.  See https://github.com/sul-dlss/DeveloperPlaybook/blob/main/best-practices/ssh_configuration.md
 
 ```
 ssh rialto@sul-rialto-airflow-prod.stanford.edu
@@ -84,6 +84,15 @@ echo $DATABASE_PASSWORD
 
 exit
 ``` 
+
+Alternatively, the read-only Postgres user is available here:
+
+```
+ssh rialto@sul-rialto-airflow-db-prod.stanford.edu
+
+cat .pgpass
+localhost:5432:postgres:READ_ONLY_USERNAME_IS_HERE:READ_ONLY_PASSWORD_IS_HERE
+```
 
 In summary, the postgres connection string on your laptop to use for pgAdmin is:
 ```
