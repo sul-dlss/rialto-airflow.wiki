@@ -118,14 +118,10 @@ Some Tableau specific pointers:
 
 #### Tableau Server
 
-As of Aug 2025, we haven't found a way to add a PostgreSQL connection directly in Tableau Server (though as a team we are fairly new to Tableau).  We've worked around this to connect Tableau Server to rialto-airflow's PG DB as follows:
-* Create a connection from Tableau Desktop to the rialto-airflow PG DB of your choice using the above instructions.
-* Publish the connection for rialto-airflow PG to Tableau Server: once the connection is created and tested successfully, go to the `Server` dropdown menu, then `Publish Data Source`.
-* Of course Tableau Server can't use your laptop's tunnel, so go to https://tableau.stanford.edu, `Explore` on the sidebar, and pick the workspace to which you published the data source.  Click the "Live connection" PG data source you added.  Then click the 3 dot menu on the database on that page, and pick `Edit Connection`.  Update the server name to the actual hostname for the rialto-airflow database to which Tableau Server should connect, and change the port to the actual port, likely 5432 (default PG port).  Leave the other login info unchanged.  Test the connection and/or save (unlike Tableau Desktop, you can save this connection without the test having to succeed).  _NOTE_: you will likely have to have both UIT and ops open some firewall ports from the Tableau VM(s) to the rialto-airflow DB.  Also note that the firewall rule should open the PG port for the actual Tableau VM(s), _not_ the load balancer that fronts it/them.
+The workbooks editing capabilities in Tableau Server are very limited. You can make minor changes but you cannot `Replace Data Source`. To connect a Tableau Workbook to a Postgres database, you need to follow the instructions above and then publish the workbook. Once the workbooks is published the connecting the the database will break since Tableau Server will not be able to access the database as localhost on port 9999. You can, however, edit the data connection from the Tableau Server UI.
 
-<img width="235" alt="Screenshot 2025-08-14 at 3 27 40 PM redacted" src="https://github.com/user-attachments/assets/16a4260f-82bc-4250-ad36-b80a038bf3ab" />
-<br/>
-<img width="445" alt="Screenshot 2025-08-14 at 3 08 27 PM redacted" src="https://github.com/user-attachments/assets/e934e06e-4e6c-4c69-9d99-6cb1864e0571" />
+<img width="1259" height="869" alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
 
+In the popup box you can enter the correct database name and port and select `Embedded password in connection`
 
-
+<img width="671" height="812" alt="Screenshot 2025-08-21 at 2 01 52 PM" src="https://github.com/user-attachments/assets/6d2fc8ef-5cec-4092-aca4-133a42c421f3" />
