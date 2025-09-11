@@ -65,7 +65,7 @@ You will need to leave this terminal open while you want the tunnel to be active
 
 Note that you may get a Duo push twice when opening the tunnel.  This is what it should look like (remember to leave that terminal window open!)
 
-<img width="901" height="291" alt="Screenshot 2025-08-15 at 1 06 28 PM" src="https://github.com/user-attachments/assets/cbdead1d-e926-4667-90f9-aae6f4a937e5" />
+<img alt="Screenshot 2025-08-15 at 1 06 28 PM" src="https://github.com/user-attachments/assets/cbdead1d-e926-4667-90f9-aae6f4a937e5" />
 
 
 ## Configure the software you're using to connect
@@ -120,8 +120,8 @@ Some Tableau specific pointers:
 
 The workbooks editing capabilities in Tableau Server are very limited. You can make minor changes but you cannot `Replace Data Source`. To connect a Tableau Workbook to a Postgres database, you need to follow the instructions above and then publish the workbook. Once the workbooks is published the connecting the the database will break since Tableau Server will not be able to access the database as localhost on port 9999. You can, however, edit the data connection from the Tableau Server UI.
 
-<img width="80%" alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
+<img alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
 
 In the popup box you can enter the correct database name and port and select `Embedded password in connection`
 
-<img width="671" height="812" alt="Screenshot 2025-08-21 at 2 01 52 PM" src="https://github.com/user-attachments/assets/6d2fc8ef-5cec-4092-aca4-133a42c421f3" />
+<img alt="Screenshot 2025-08-21 at 2 01 52 PM" src="https://github.com/user-attachments/assets/6d2fc8ef-5cec-4092-aca4-133a42c421f3" />
