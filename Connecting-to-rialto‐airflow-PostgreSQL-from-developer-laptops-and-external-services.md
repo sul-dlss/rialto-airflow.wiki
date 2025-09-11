@@ -120,7 +120,7 @@ Some Tableau specific pointers:
 
 The workbooks editing capabilities in Tableau Server are very limited. You can make minor changes but you cannot `Replace Data Source`. To connect a Tableau Workbook to a Postgres database, you need to follow the instructions above and then publish the workbook. Once the workbooks is published the connecting the the database will break since Tableau Server will not be able to access the database as localhost on port 9999. You can, however, edit the data connection from the Tableau Server UI.
 
-<img width="1259" height="869" alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
+<img width="80%" alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
 
 In the popup box you can enter the correct database name and port and select `Embedded password in connection`
 
