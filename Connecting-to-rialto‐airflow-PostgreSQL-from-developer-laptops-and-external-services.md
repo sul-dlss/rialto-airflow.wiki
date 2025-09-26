@@ -122,6 +122,8 @@ The workbooks editing capabilities in Tableau Server are very limited. You can m
 
 <img alt="Screenshot 2025-08-21 at 1 59 23 PM" src="https://github.com/user-attachments/assets/f922a306-110a-4207-86b2-3f4656cc2939" />
 
-In the popup box you can enter the correct database name and port and select `Embedded password in connection`
-
-<img alt="Screenshot 2025-08-21 at 2 01 52 PM" src="https://github.com/user-attachments/assets/6d2fc8ef-5cec-4092-aca4-133a42c421f3" />
+In the popup box you can enter the correct database name and port and select `Embedded password in connection`:
+* Server name: `sul-rialto-airflow-db-prod`
+* Server port: `5432`
+* Username: `analyst`
+<img width=700 alt="Screenshot 2025-08-21 at 2 01 52 PM" src="https://github.com/user-attachments/assets/6d2fc8ef-5cec-4092-aca4-133a42c421f3" />
