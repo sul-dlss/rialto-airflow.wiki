@@ -1,6 +1,6 @@
 ## Author data
-1. The rialto-orgs app runs an ETL process every Saturday at 1:00AM. This pulls the latest data from Profiles, FOLIO, and the Person API. 
-2. The rialto-orgs app exports author data every Sunday at 1:00AM. This results in `authors.csv` and `authors_active.csv` files being put in the `/rialto-data` shared mount, to be available to the rialto-airflow `harvest` and `publish_orcid_to_reports` DAGs. 
+1. The rialto-orgs app runs an ETL process every Friday at 1:00AM. This pulls the latest data from Profiles, FOLIO, and the Person API. 
+2. The rialto-orgs app exports author data every Saturday at 1:00AM. This results in `authors.csv` and `authors_active.csv` files being put in the `/rialto-data` shared mount, to be available to the rialto-airflow `harvest` and `publish_orcid_to_reports` DAGs. 
 
 ## Publications data (for Publications and Open Access dashboards in Tableau)
 1. The rialto-airflow harvest DAG runs weekly on Sunday at midnight. It currently takes at least 40 hours for the harvest DAG to complete. 
