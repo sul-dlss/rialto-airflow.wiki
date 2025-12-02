@@ -5,7 +5,7 @@
 ## Publications data (for Publications and Open Access dashboards in Tableau)
 1. The rialto-airflow harvest DAG runs weekly on Sunday at midnight. It currently takes at least 40 hours for the harvest DAG to complete. 
 2. The `publish_to_reports` DAG runs weekly on Wednesday at midnight. This DAG re-populates the tables in the `rialto_reports` database. It also generates new CSV files to be made available as downloads in the RIALTO web app. 
-3. Tableau creates an "extract" from the `rialto_reports` database tables [DAILY? At what time?] and uses this for the dashboards. 
+3. Tableau creates an "extract" from the `rialto_reports` database tables, which runs daily at 2:00am Pacific, and uses this for the dashboards. 
 
 ## ORCID adoption data
 1. The `publish_orcid_to_reports` DAG runs weekly on Sunday at midnight. It adds the latest statistics to the `orcid_integration_stats` table in the `rialto_reports` database and adds author ORCID data to the `author_orcids` table. 
