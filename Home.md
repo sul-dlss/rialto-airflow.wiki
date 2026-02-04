@@ -1,5 +1,3 @@
-# rialto-orgs
-
 Welcome to the rialto-airflow Wiki! rialto-airflow is just one piece of the puzzle we know as RIALTO. rialto-airflow aggregates data from a variety of places so that it can be visualized. You may be interested in looking at these other projects for information about how they work:
 
 * [rialto-orgs]: the source of personal data for Stanford people. Every week rialto-orgs drops a CSV of data on a shared filesystem for rialto-airflow to use.
