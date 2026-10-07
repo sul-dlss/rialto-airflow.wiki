@@ -8,7 +8,7 @@
 3. Tableau creates an "extract" from the `rialto_reports` database tables, daily at 2:00am Pacific, and uses this for the dashboards. 
 
 ## ORCID adoption data
-1. The `publish_orcid_to_reports` DAG runs weekly on Sunday at midnight. It adds the latest statistics to the `orcid_integration_stats` table in the `rialto_reports` database and adds author ORCID data to the `author_orcids` table. 
+1. The `publish_orcid_to_reports` DAG runs weekly on Sunday at 8AM. It adds the latest statistics to the `orcid_integration_stats` table in the `rialto_reports` database and adds author ORCID data to the `author_orcids` table. 
 2. Tableau creates an "extract" from the `rialto_reports` database table, daily at 2:00am Pacific, and uses this for the dashboards.
 
 
